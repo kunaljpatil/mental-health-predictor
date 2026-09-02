@@ -7,7 +7,7 @@ pipeline design, model comparison, and production deployment — not just a mode
 in a notebook.
 
 **Live demo**
-- Frontend: `https://mental-health-predictor-1.onrender.com`
+- Frontend: `https://mental-health-predictor-1-wbau.onrender.com`
 - Backend API (Swagger docs): `https://mental-health-predictor-ovtt.onrender.com/docs`
 
 > Educational project — predictions are informational only and not a medical diagnosis.
