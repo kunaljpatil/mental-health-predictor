@@ -5,7 +5,7 @@
    client-side scoring logic exists in this file.
    ========================================================= */
 
-const API_URL = "http://127.0.0.1:2200/predict";
+const API_URL = "https://mental-health-predictor-ovtt.onrender.com";
 
 document.addEventListener("DOMContentLoaded", () => {
 
