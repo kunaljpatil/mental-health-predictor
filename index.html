@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mental Health Score Predictor — AI-Powered Mental Health Score Prediction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Mental Health <em>Score Predictor</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#predict">Prediction</a>
+      <a href="#about">About AI</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">Machine Learning • Random Forest</span>
+      <h1>Understand your mental health score with AI</h1>
+      <p class="hero-sub">
+        Enter your lifestyle, academic and social-media usage information to receive an
+        AI-generated mental health score.
+      </p>
+      <button class="btn btn-primary btn-large" id="startPredictionBtn">
+        Start Prediction
+      </button>
+      <p class="disclaimer">
+        AI prediction is for educational and informational purposes only and is not a medical diagnosis.
+      </p>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orb orb-blue"></div>
+      <div class="orb orb-purple"></div>
+      <div class="orb orb-peach"></div>
+      <div class="orb orb-green"></div>
+      <div class="hero-ring"></div>
+    </div>
+  </section>
+
+  <!-- ================= PREDICTION FORM ================= -->
+  <section class="predict-section" id="predict">
+    <div class="section-head">
+      <h2>Student Information</h2>
+      <p>Fill in the details below as accurately as possible for the most reliable prediction.</p>
+    </div>
+
+    <form id="predictionForm" class="glass-card form-card" novalidate>
+
+      <!-- Personal Information -->
+      <fieldset class="form-fieldset">
+        <legend>Personal information</legend>
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="10" max="100" required
+                   aria-describedby="age-error" placeholder="e.g. 21" />
+            <span class="field-error" id="age-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required aria-describedby="gender-error">
+              <option value="" disabled selected>Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <span class="field-error" id="gender-error" role="alert"></span>
+          </div>
+
+          <div class="field field-wide">
+            <label for="country">Country</label>
+            <select id="country" name="country" required aria-describedby="country-error">
+              <option value="" disabled selected>Select country</option>
+              <option value="India">India</option>
+              <option value="USA">USA</option>
+              <option value="Canada">Canada</option>
+              <option value="Australia">Australia</option>
+              <option value="UK">UK</option>
+              <option value="Germany">Germany</option>
+              <option value="France">France</option>
+              <option value="Mexico">Mexico</option>
+              <option value="Turkey">Turkey</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="text" id="countryOther" name="countryOther" placeholder="Please specify your country"
+                   class="hidden-field" aria-label="Specify country" />
+            <span class="field-error" id="country-error" role="alert"></span>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- Academic & Social Media -->
+      <fieldset class="form-fieldset">
+        <legend>Academic &amp; social media</legend>
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="academicLevel">Academic level</label>
+            <select id="academicLevel" name="academicLevel" required aria-describedby="academicLevel-error">
+              <option value="" disabled selected>Select level</option>
+              <option value="High School">High School</option>
+              <option value="Undergraduate">Undergraduate</option>
+              <option value="Graduate">Graduate</option>
+            </select>
+            <span class="field-error" id="academicLevel-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="platform">Most used platform</label>
+            <select id="platform" name="platform" required aria-describedby="platform-error">
+              <option value="" disabled selected>Select platform</option>
+              <option value="Facebook">Facebook</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Snapchat">Snapchat</option>
+              <option value="Twitter">Twitter</option>
+              <option value="YouTube">YouTube</option>
+              <option value="TikTok">TikTok</option>
+              <option value="LINE">LINE</option>
+              <option value="KakaoTalk">KakaoTalk</option>
+              <option value="VKontakte">VKontakte</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="WeChat">WeChat</option>
+            </select>
+            <span class="field-error" id="platform-error" role="alert"></span>
+          </div>
+
+          <div class="field field-wide">
+            <label for="purpose">Purpose of use</label>
+            <select id="purpose" name="purpose" required aria-describedby="purpose-error">
+              <option value="" disabled selected>Select purpose</option>
+              <option value="Networking">Networking</option>
+              <option value="Education">Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="News">News</option>
+            </select>
+            <span class="field-error" id="purpose-error" role="alert"></span>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- Lifestyle Information -->
+      <fieldset class="form-fieldset">
+        <legend>Lifestyle information</legend>
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="usageHours">Average daily usage (hours)</label>
+            <input type="number" id="usageHours" name="usageHours" min="0" max="24" step="0.1" required
+                   placeholder="e.g. 4.5" aria-describedby="usageHours-error" />
+            <span class="field-error" id="usageHours-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="dailyUnlocks">Daily unlocks</label>
+            <input type="number" id="dailyUnlocks" name="dailyUnlocks" min="0" required
+                   placeholder="e.g. 25" aria-describedby="dailyUnlocks-error" />
+            <span class="field-error" id="dailyUnlocks-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="studyHours">Study hours (per day)</label>
+            <input type="number" id="studyHours" name="studyHours" min="0" max="24" step="0.1" required
+                   placeholder="e.g. 5" aria-describedby="studyHours-error" />
+            <span class="field-error" id="studyHours-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="activityHours">Physical activity (hours)</label>
+            <input type="number" id="activityHours" name="activityHours" min="0" max="24" step="0.1" required
+                   placeholder="e.g. 1" aria-describedby="activityHours-error" />
+            <span class="field-error" id="activityHours-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="sleepHours">Sleep per night (hours)</label>
+            <input type="number" id="sleepHours" name="sleepHours" min="0" max="24" step="0.1" required
+                   placeholder="e.g. 7" aria-describedby="sleepHours-error" />
+            <span class="field-error" id="sleepHours-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="stressLevel">Stress level</label>
+            <select id="stressLevel" name="stressLevel" required aria-describedby="stressLevel-error">
+              <option value="" disabled selected>Select stress level</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Very High">Very High</option>
+            </select>
+            <span class="field-error" id="stressLevel-error" role="alert"></span>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <div class="form-error-banner" id="formErrorBanner" role="alert" hidden></div>
+
+      <button type="submit" class="btn btn-primary btn-large btn-block" id="predictBtn">
+        <span class="btn-label">Predict Mental Health Score</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <!-- ================= RESULT SECTION ================= -->
+    <section class="result-section" id="resultSection" hidden aria-live="polite">
+      <div class="glass-card result-card">
+        <h2>Your AI Prediction</h2>
+
+        <div class="result-body">
+          <div class="ring-wrap">
+            <svg class="score-ring" viewBox="0 0 200 200" role="img" aria-labelledby="ringTitle">
+              <title id="ringTitle">Mental health score visualization</title>
+              <circle class="ring-track" cx="100" cy="100" r="88" />
+              <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88" />
+            </svg>
+            <div class="ring-center">
+              <span class="ring-score" id="ringScore">--</span>
+              <span class="ring-max">/ 10</span>
+            </div>
+          </div>
+
+          <div class="result-details">
+            <span class="result-label">Mental Health Score</span>
+            <span class="result-category" id="resultCategory">--</span>
+            <p class="result-message" id="resultMessage"></p>
+            <p class="result-note">Score interpretation is informational only.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary" id="resetBtn">Predict Again</button>
+      </div>
+    </section>
+
+    <!-- ================= ERROR MESSAGE (connection/unexpected) ================= -->
+    <div class="api-error-banner" id="apiErrorBanner" role="alert" hidden></div>
+
+  </section>
+
+  <!-- ================= ABOUT AI ================= -->
+  <section class="about-section" id="about">
+    <div class="section-head">
+      <h2>About the AI</h2>
+      <p>What powers your prediction, in plain terms.</p>
+    </div>
+    <div class="about-grid">
+      <div class="glass-card about-card">
+        <span class="about-icon" style="background:var(--accent-blue)"></span>
+        <h3>Random Forest model</h3>
+        <p>The backend uses a Random Forest regression model trained on lifestyle, academic and
+           social-media usage patterns to estimate a mental health score.</p>
+      </div>
+      <div class="glass-card about-card">
+        <span class="about-icon" style="background:var(--accent-purple)"></span>
+        <h3>FastAPI backend</h3>
+        <p>Your inputs are sent securely to a FastAPI server running locally, which performs the
+           actual prediction — nothing is calculated in your browser.</p>
+      </div>
+      <div class="glass-card about-card">
+        <span class="about-icon" style="background:var(--accent-peach)"></span>
+        <h3>Not a diagnosis</h3>
+        <p>This tool is an educational project. It does not replace professional medical or
+           psychological advice, diagnosis, or treatment.</p>
+      </div>
+      <div class="glass-card about-card">
+        <span class="about-icon" style="background:var(--accent-green)"></span>
+        <h3>Your data stays local</h3>
+        <p>Form data is sent only to the FastAPI backend you are running yourself, for the
+           purpose of generating a single prediction.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="brand-text small">Mental Health <em>Score Predictor</em></span>
+    <p>Built with FastAPI + Machine Learning</p>
+    <p class="footer-disclaimer">Educational AI project — not a medical diagnostic tool.</p>
+    <p class="footer-copyright">&copy; 2026 Mental Health Score Predictor. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
