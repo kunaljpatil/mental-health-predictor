@@ -1,0 +1,171 @@
+# Mental Health Predictor
+
+A machine-learning application that predicts a mental health score (0–10) from lifestyle, academic, and social-media usage inputs. It contains an experimentation notebook, a saved scikit-learn pipeline, a FastAPI backend, and a static HTML/CSS/JavaScript frontend.
+
+> **Important:** This is an educational prediction project. Its output is informational only, is not a clinical assessment or diagnosis, and should not be used to make healthcare decisions.
+
+## Project structure
+
+```text
+mental-health-predictor/
+├── artifacts/
+│   └── Mental_Health_Final_Model.pkl  # Fitted preprocessing + Random Forest pipeline
+├── data/
+│   └── raw/
+│       └── Student Social Media And Mental Health Impact.csv
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── notebooks/
+│   └── Mental_health_Score_ML.ipynb   # EDA, feature engineering, training, evaluation
+├── src/
+│   └── mental_health_predictor/
+│       ├── api/
+│       │   ├── main.py                # FastAPI app and middleware
+│       │   ├── routes.py              # HTTP endpoints
+│       │   └── schemas.py             # Request/response validation
+│       ├── services/
+│       │   └── prediction_service.py  # Loads model and prepares inference input
+│       └── config.py                  # Project paths and country grouping
+├── tests/
+│   └── test_schemas.py
+├── main.py                            # Backward-compatible deployment entry point
+├── requirements.txt
+├── pyproject.toml
+├── .gitignore
+└── README.md
+```
+
+## How the application works
+
+### Model development
+
+`data/raw/` contains the original CSV dataset. The notebook in `notebooks/` performs EDA, feature engineering, train/test splitting, preprocessing, model comparison, hyperparameter search, and model evaluation. The selected fitted scikit-learn pipeline is saved to `artifacts/`.
+
+The notebook uses paths relative to its own folder:
+- Dataset: `../data/raw/Student Social Media And Mental Health Impact.csv`
+- Model output: `../artifacts/Mental_Health_Final_Model.pkl`
+
+### Prediction request
+
+```text
+Browser (frontend/)
+    → POST /predict
+FastAPI route (api/routes.py)
+    → validates request using api/schemas.py
+Prediction service (services/prediction_service.py)
+    → groups country and builds model input
+    → loads the fitted pipeline from artifacts/
+    → returns prediction
+Browser displays the returned score
+```
+
+The preprocessing transformations are part of the saved sklearn pipeline. Do not recreate or separately fit preprocessing in the API; using the fitted pipeline helps keep training and inference transformations consistent.
+
+## Run locally
+
+Use Python 3.10 or newer.
+
+### 1. Create and activate a virtual environment
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 3. Start the backend
+
+From the project root:
+
+```bash
+uvicorn main:app --host 127.0.0.1 --port 2200 --reload
+```
+
+- API: http://127.0.0.1:2200
+- Swagger documentation: http://127.0.0.1:2200/docs
+
+The root `main.py` is a small compatibility entry point. The actual FastAPI application lives in `src/mental_health_predictor/api/main.py`.
+
+### 4. Start the frontend
+
+In a second terminal, from the project root:
+
+```bash
+cd frontend
+python -m http.server 5500
+```
+
+Open http://127.0.0.1:5500.
+
+**Frontend API setting:** `frontend/script.js` currently points to the existing hosted API URL. To test against your local backend, change `API_URL` to:
+
+```javascript
+const API_URL = "http://127.0.0.1:2200/predict";
+```
+
+If browser requests are blocked, check the backend CORS configuration and make sure the frontend is being served over HTTP rather than opening the HTML file directly.
+
+## Run tests
+
+From the project root:
+
+```bash
+python -m pip install pytest
+pytest
+```
+
+## Deployment
+
+The existing `uvicorn main:app` start command remains supported through the root compatibility entry point. Ensure the deployment includes the `src/` package and the model file at `artifacts/Mental_Health_Final_Model.pkl`.
+
+For a production deployment, restrict CORS to the actual frontend origin rather than allowing every origin.
+
+## API contract
+
+**Endpoint:** `POST /predict`
+
+Example request:
+
+```json
+{
+  "age": 21,
+  "gender": "Male",
+  "country": "India",
+  "academic_level": "Undergraduate",
+  "most_used_platform": "Instagram",
+  "purpose_of_use": "Education",
+  "avg_daily_usage_hours": 4.5,
+  "daily_unlocks": 25,
+  "study_hours": 5,
+  "physical_activity_hours": 1,
+  "sleep_hours_per_night": 7,
+  "stress_level": "Medium"
+}
+```
+
+Example response:
+
+```json
+{
+  "prediction_mental_health_score": 6.36
+}
+```
+
+The response value above is illustrative; the actual score is generated by the saved model.
